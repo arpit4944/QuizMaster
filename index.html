@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster - Online Quiz Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-wrap">
+            <a href="#" class="logo" id="logoBtn">
+                <span class="logo-box">Q</span>
+                <span>QuizMaster</span>
+            </a>
+
+            <nav class="nav-menu">
+                <button class="nav-tab active" data-page="dashboard">Dashboard</button>
+                <button class="nav-tab" data-page="exam">Exam</button>
+                <button class="nav-tab" data-page="revision">Revision (<span id="navSavedCount">0</span>)</button>
+                <button class="nav-tab" data-page="history">History</button>
+                <button class="nav-tab" data-page="leaderboard">Leaderboard</button>
+            </nav>
+
+            <div class="nav-right">
+                <button id="soundBtn" class="small-btn">Sound: On</button>
+                <button id="themeBtn" class="small-btn">Dark</button>
+                <button id="profileBtn" class="profile-btn" title="Change name">
+                    <span id="avatarText" class="avatar">CS</span>
+                    <span id="userNameText">CSE Student</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="app-box">
+
+            <section id="dashboardPage" class="page">
+                <div class="hero-card">
+                    <div>
+                        <span class="badge">Online Quiz Portal</span>
+                        <h1>QuizMaster</h1>
+                        <p class="muted">Test Your Knowledge, Challenge Yourself!</p>
+                    </div>
+                    <div class="hero-meta">
+                        <div class="mini-pill">
+                            <span>Questions</span>
+                            <strong id="qCountLabel">10 / Quiz</strong>
+                        </div>
+                        <div class="mini-pill">
+                            <span>Categories</span>
+                            <strong>3 Subjects</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <span>Quizzes Taken</span>
+                        <strong id="statTotal">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Average Score</span>
+                        <strong id="statAvg">0%</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Best Score</span>
+                        <strong id="statBest">0%</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Saved Questions</span>
+                        <strong id="statSaved">0</strong>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Choose a Category</h2>
+                            <p class="muted">Select one subject below to begin your test.</p>
+                        </div>
+                        <span class="badge">10 Questions &middot; 10 Mins</span>
+                    </div>
+
+                    <div class="cat-grid">
+                        <button class="cat-btn" data-cat="Computer Science">
+                            <span class="cat-icon">CS</span>
+                            <strong>Computer Science</strong>
+                            <small>HTML, CSS, JS, C &amp; Basics</small>
+                        </button>
+                        <button class="cat-btn" data-cat="General Knowledge">
+                            <span class="cat-icon">GK</span>
+                            <strong>General Knowledge</strong>
+                            <small>Geography, History &amp; Facts</small>
+                        </button>
+                        <button class="cat-btn" data-cat="Science">
+                            <span class="cat-icon">SC</span>
+                            <strong>Science</strong>
+                            <small>Physics, Chemistry &amp; Biology</small>
+                        </button>
+                    </div>
+
+                    <p id="catError" class="error-text hide">Please select a category first.</p>
+
+                    <div class="center-box">
+                        <button id="startBtn" class="btn btn-teal btn-lg">Start Quiz</button>
+                    </div>
+                </div>
+
+                <div class="two-col">
+                    <div class="card">
+                        <h3>How to Play</h3>
+                        <ul class="rules">
+                            <li>Pick a category above and click <b>Start Quiz</b>.</li>
+                            <li>Each quiz gives 10 random multiple-choice questions.</li>
+                            <li>You can pick only one option per question and cannot change it later.</li>
+                            <li>Answer the current question to move to the next one.</li>
+                            <li>Bookmark hard questions to review them in the Revision tab.</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <h3>Recent Attempts</h3>
+                            <button id="seeHistoryBtn" class="link-btn">View All</button>
+                        </div>
+                        <div id="recentBox">
+                            <p class="muted">No quizzes completed yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="examPage" class="page hide">
+                <div class="exam-bar">
+                    <div class="exam-info">
+                        <span>Exam Type</span>
+                        <strong>Model Test</strong>
+                    </div>
+                    <div class="v-line"></div>
+                    <div class="exam-info">
+                        <span>Subject</span>
+                        <strong id="examSubject">Computer Science</strong>
+                    </div>
+                    <div class="v-line"></div>
+                    <div class="progress-area">
+                        <div class="progress-top">
+                            <span id="completedText">Completed (0/10)</span>
+                            <span id="percentText">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <button id="submitExamBtn" class="btn btn-teal" disabled>Submit Exam</button>
+                </div>
+
+                <div class="exam-layout">
+                    <div class="question-side">
+                        <div class="q-meta">
+                            <span id="qBadge" class="pill">Question: 1</span>
+                            <span id="liveScore" class="pill score-pill">Score: 0 / 10</span>
+                        </div>
+
+                        <div class="q-header">
+                            <h2 id="questionText">Question appears here</h2>
+                            <button id="bookmarkBtn" class="bookmark-btn" title="Bookmark question">&#9734;</button>
+                        </div>
+
+                        <div id="optionsBox" class="options-box"></div>
+                        <div id="feedbackBox" class="feedback hide"></div>
+
+                        <div class="bottom-nav">
+                            <div class="nav-group">
+                                <button id="firstBtn" class="sq-btn">First</button>
+                                <button id="prevBtn" class="sq-btn">Back</button>
+                                <span id="pageCount" class="page-pill">1 / 10</span>
+                                <button id="nextBtn" class="sq-btn sq-teal" disabled>Next Question</button>
+                                <button id="lastBtn" class="sq-btn">Last</button>
+                            </div>
+                            <button id="restartBtn" class="btn btn-outline btn-sm">Restart Quiz</button>
+                        </div>
+                    </div>
+
+                    <aside class="exam-sidebar">
+                        <div class="side-card center-col">
+                            <div id="timerRing" class="timer-ring">
+                                <div class="timer-inner">
+                                    <span id="timerText">10:00</span>
+                                </div>
+                            </div>
+                            <p class="timer-caption">Time Remaining</p>
+                        </div>
+
+                        <div class="side-card">
+                            <div class="side-btns">
+                                <button id="viewSavedBtn" class="side-pill purple-pill">
+                                    View Bookmarked (<span id="quizSavedCount">0</span>)
+                                </button>
+                                <button id="viewUnansweredBtn" class="side-pill">
+                                    Unanswered (<span id="unansweredCount">10</span>)
+                                </button>
+                                <button id="saveRevBtn" class="side-pill">Save for Revision</button>
+                            </div>
+
+                            <p id="sideMsg" class="side-msg hide"></p>
+
+                            <div class="num-bar">
+                                <button id="palPrev" class="num-btn">&lsaquo;</button>
+                                <div id="numGrid" class="num-grid"></div>
+                                <button id="palNext" class="num-btn">&rsaquo;</button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="resultPage" class="page hide">
+                <div class="card result-card">
+                    <div class="center-box">
+                        <span class="badge teal-badge">Quiz Completed</span>
+                        <h2>Your Exam Result</h2>
+                        <p id="doneMsg" class="muted"></p>
+                    </div>
+
+                    <div class="score-banner">
+                        <div class="percent-ring">
+                            <strong id="resPercent">0%</strong>
+                            <span>Score</span>
+                        </div>
+                        <div>
+                            <h3 id="perfTitle">Great Job!</h3>
+                            <p id="perfMsg" class="muted"></p>
+                        </div>
+                    </div>
+
+                    <div class="res-grid">
+                        <div class="res-box">
+                            <span>Total Questions</span>
+                            <strong id="resTotal">10</strong>
+                        </div>
+                        <div class="res-box ok">
+                            <span>Correct Answers</span>
+                            <strong id="resCorrect">0</strong>
+                        </div>
+                        <div class="res-box bad">
+                            <span>Incorrect Answers</span>
+                            <strong id="resWrong">0</strong>
+                        </div>
+                        <div class="res-box accent">
+                            <span>Final Score</span>
+                            <strong id="resScore">0 / 10</strong>
+                        </div>
+                    </div>
+
+                    <div class="center-row">
+                        <button id="playAgainBtn" class="btn btn-purple">Play Again</button>
+                        <button id="homeBtn" class="btn btn-outline">Back to Home</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="revisionPage" class="page hide">
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Revision Vault</h2>
+                            <p class="muted">Questions you bookmarked during exams.</p>
+                        </div>
+                        <button id="clearRevBtn" class="btn btn-outline btn-sm">Clear All</button>
+                    </div>
+                    <div id="revisionBox"></div>
+                </div>
+            </section>
+
+            <section id="historyPage" class="page hide">
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Exam History</h2>
+                            <p class="muted">Your previous quiz scores and attempts.</p>
+                        </div>
+                        <button id="clearHistBtn" class="btn btn-outline btn-sm">Clear History</button>
+                    </div>
+                    <div id="historyBox" class="table-wrap"></div>
+                </div>
+            </section>
+
+            <section id="leaderboardPage" class="page hide">
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Leaderboard</h2>
+                            <p class="muted">Top student scores on QuizMaster.</p>
+                        </div>
+                        <span class="badge">Rankings</span>
+                    </div>
+                    <div id="leaderboardBox"></div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 QuizMaster &middot; First-Year CSE Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
